@@ -1,4 +1,7 @@
+from email.mime import image
 import os
+
+from click import prompt
 from flask import Flask, request, jsonify, render_template_string
 from openai import OpenAI
 
@@ -61,9 +64,18 @@ def home():
 
 @app.route("/predict", methods=["POST"])
 def predict():
-    data = request.json
-    image = data.get("image")
-    prompt = data.get("prompt") or "Describe this image."
+    response = client.chat.completions.create(
+            model="google/gemma-4-26b-a4b-it:free",
+            messages=[
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": prompt},
+                        {"type": "image_url", "image_url": {"url": image}},
+                    ],
+                }
+            ],
+        )
 
     try:
         response = client.chat.completions.create(
