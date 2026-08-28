@@ -88,7 +88,7 @@ def predict():
     try:
         image_bytes = base64.b64decode(image_b64)
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="openrouter/free",
             contents=[
                 types.Part.from_bytes(data=image_bytes, mime_type=mime_type),
                 prompt
