@@ -67,7 +67,7 @@ def predict():
 
     try:
         response = client.chat.completions.create(
-           model="openrouter/free",
+           model="google/gemma-3-27b-it:free",
             messages=[
                 {
                     "role": "user",
